@@ -13,7 +13,7 @@ updates:
     text: "Joined Cohort 18 of Atlanta Tech Village’s [It Takes a Village](https://atlantatechvillage.com/programs/it-takes-a-village) pre-accelerator."
   - year: 2026
     when: "May 18"
-    text: "Joined Georgia Tech’s [CREATE-X](https://create-x.gatech.edu/) program to build [Titerly](https://titerly.com), an AI workspace where scientists can reuse, inspect, and audit their workflows."
+    text: "Joined Georgia Tech’s [CREATE-X](https://create-x.gatech.edu/) program to begin my entrepreneurial journey."
   - year: 2025
     when: "July 31"
     text: "Completed the President’s Postdoctoral Research Fellowship at Georgia Tech."
