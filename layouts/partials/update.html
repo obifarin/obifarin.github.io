@@ -1,0 +1,10 @@
+<div class="update">
+  <span class="stamp">
+    {{- if .preview -}}
+      {{ if in .item.when " " }}{{ substr .item.when 0 3 }} {{ index (split .item.when " ") 1 }},{{ else }}{{ .item.when }}{{ end }} {{ .item.year }}
+    {{- else -}}
+      {{ .item.when }}
+    {{- end -}}
+  </span>
+  <p>{{ .item.text | markdownify }}</p>
+</div>

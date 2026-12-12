@@ -15,128 +15,60 @@ minifyOutput = true
 [params]
 env = "production"
 title = "Olatomiwa O. Bifarin"
-description = "AI for Science | Machine Learning & Metabolomics | Founder of Titerly"
-keywords = ["Olatomiwa Bifarin", "Machine Learning", "AI", "Metabolomics", "Biochemistry", "Research", "Georgia Tech"]
-author = " "
-# images = ["<link or path of image for opengraph, twitter-cards>"]
-DateFormat = "January 2, 2006"
+description = "Olatomiwa Bifarin, founder of Titerly. Machine learning, computational metabolomics, cancer metabolism, and AI for science."
+keywords = ["Olatomiwa Bifarin", "Titerly", "Machine Learning", "AI", "Metabolomics", "Biochemistry", "Research"]
+author = "Olatomiwa O. Bifarin"
 defaultTheme = "auto"
 disableThemeToggle = false
+email = "obifarin [at] yahoo [dot] com"
+scholar = "https://scholar.google.com/citations?user=rx9OI0MAAAAJ&hl=en"
+github = "https://github.com/obifarin"
+linkedin = "https://www.linkedin.com/in/obifarin/"
 
-ShowReadingTime = false
-ShowShareButtons = false
-ShowPostNavLinks = true
-ShowBreadCrumbs = true
-ShowCodeCopyButtons = false
-ShowWordCount = false
-ShowRssButtonInSectionTermList = true
-UseHugoToc = true
-disableSpecial1stPost = false
-disableScrollToTop = false
-comments = false
-hidemeta = false
-hideSummary = false
-showtoc = false
-tocopen = false
-
-[params.homeInfoParams]
-Title = ""
-Content = """
-
-"""
-
+[params.schema]
+publisherType = "Person"
 
 [params.assets]
-# disableHLJS = true
-# disableFingerprinting = true
-favicon = "<link / abs url>"
-favicon16x16 = "<link / abs url>"
-favicon32x32 = "<link / abs url>"
-apple_touch_icon = "<link / abs url>"
-safari_pinned_tab = "<link / abs url>"
-
-# Custom styling
-[params.profileMode]
-enabled = false
-
-# Force custom CSS to be included
-[params.customCSS]
-enabled = true
-
-[params.cover]
-hidden = true
-hiddenInList = true
-hiddenInSingle = true
-
-#[params.editPost]
-#URL = "https://github.com/<path_to_repo>/content"
-#Text = "Suggest Changes"
-#appendFilePath = true
-
-# Social media icons (commented out - using custom implementation)
-# [[params.socialIcons]]
-# name = "github"
-# url = "https://github.com/obifarin"
-# 
-# [[params.socialIcons]]
-# name = "linkedin"
-# url = "https://www.linkedin.com/in/obifarin/"
-# 
-# [[params.socialIcons]]
-# name = "scholar"
-# url = "https://scholar.google.com/citations?user=rx9OI0MAAAAJ&hl=en"
-# 
-# [[params.socialIcons]]
-# name = "twitter"
-# url = "https://twitter.com/obifarin"
-
-[params.fuseOpts]
-isCaseSensitive = false
-shouldSort = true
-location = 0
-distance = 1000
-threshold = 0.4
-minMatchCharLength = 0
-keys = ["title", "permalink", "summary", "content"]
+favicon = "spectrum.svg"
+safari_pinned_tab = "spectrum.svg"
+theme_color = "#FAFAF6"
+disableScrollBarStyle = true
 
 [[menu.main]]
 identifier = "home"
-name = "home"
+name = "Home"
 url = "/"
 weight = 10
 
 [[menu.main]]
 identifier = "news"
-name = "news"
+name = "News"
 url = "/news/"
 weight = 20
 
 [[menu.main]]
 identifier = "publications"
-name = "publications"
+name = "Publications"
 url = "/publications/"
 weight = 30
 
 [[menu.main]]
 identifier = "cv"
-name = "cv"
+name = "CV"
 url = "https://drive.google.com/file/d/1mi3pBXU6e5ZUuEDUnXHKkBpOCtAWXpHF/view?usp=drive_link"
 weight = 40
 
 [[menu.main]]
-  identifier = "ai-blog"
-  name = "ai blog"
-  url = "https://theepsilon.substack.com/"
-  weight = 50
+identifier = "ai-blog"
+name = "AI blog"
+url = "https://theepsilon.substack.com/"
+weight = 50
 
-[markup]
-[markup.goldmark]
-[markup.goldmark.renderer]
-unsafe = true
+# Keep the public figure URLs and let Hugo build lightweight previews.
+[[module.mounts]]
+source = "assets"
+target = "assets"
 
-[markup.highlight]
-noClasses = false
-codeFences = true
-guessSyntax = true
-lineNos = true
-style = "github"
+[[module.mounts]]
+source = "static/images"
+target = "assets/figures"

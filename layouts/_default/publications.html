@@ -1,0 +1,22 @@
+{{ define "main" }}
+<header class="archive-heading">
+  <h1>{{ .Title }}</h1>
+  <div>
+    <span>‡ Joint first authors</span>
+    <a class="action" href="{{ site.Params.scholar }}" target="_blank" rel="noopener">Google Scholar{{ partial "icon.html" "out" }}</a>
+  </div>
+</header>
+{{ $papers := .Params.papers }}
+{{ range $year := uniq (apply $papers "index" "." "year") }}
+  {{ $items := where $papers "year" $year }}
+  <section class="paper-year">
+    <div class="year-title">
+      <h2 class="year">{{ $year }}</h2>
+      <span>{{ len $items }} paper{{ if ne (len $items) 1 }}s{{ end }}</span>
+    </div>
+    {{ range $items }}
+      {{ partial "citation.html" (dict "paper" . "preview" false) }}
+    {{ end }}
+  </section>
+{{ end }}
+{{ end }}

@@ -1,0 +1,12 @@
+<footer class="colophon">
+  <div>
+    <span>© {{ now.Year }} {{ site.Title }}</span>
+    <span>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> &amp; <a href="https://github.com/adityatelange/hugo-PaperMod/" target="_blank" rel="noopener">PaperMod</a></span>
+  </div>
+  <a href="#top" class="action" accesskey="g">Back to top{{ partial "icon.html" "up" }}</a>
+</footer>
+<script>
+  document.querySelectorAll('[data-email]').forEach(link => {
+    link.href = 'mailto:' + link.dataset.email.replace(' [at] ', '@').replace(' [dot] ', '.');
+  });
+</script>

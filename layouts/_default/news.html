@@ -1,0 +1,20 @@
+{{ define "main" }}
+<header class="archive-heading">
+  <h1>{{ .Title }}</h1>
+  <p>Talks, milestones, and research updates</p>
+</header>
+{{ $updates := .Params.updates }}
+{{ range $year := uniq (apply $updates "index" "." "year") }}
+  {{ $items := where $updates "year" $year }}
+  <details class="news-year" open>
+    <summary class="year-title">
+      <span class="year">{{ $year }}</span>
+      <span>{{ len $items }} update{{ if ne (len $items) 1 }}s{{ end }}</span>
+      {{ partial "icon.html" "plus" }}{{ partial "icon.html" "minus" }}
+    </summary>
+    {{ range $items }}
+      {{ partial "update.html" (dict "item" . "preview" false) }}
+    {{ end }}
+  </details>
+{{ end }}
+{{ end }}

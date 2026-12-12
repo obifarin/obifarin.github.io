@@ -1,0 +1,66 @@
+<script>
+  // Apply PaperMod's saved preference before first paint.
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const defaultTheme = {{ site.Params.defaultTheme }};
+  let preference = null;
+  try { preference = localStorage.getItem('pref-theme'); } catch {}
+  function applyTheme() {
+    const mode = preference || defaultTheme;
+    const dark = mode === 'auto' ? prefersDark.matches : mode === 'dark';
+    document.body.classList.toggle('dark', dark);
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#17211d' : '#fafaf6';
+  }
+  applyTheme();
+  prefersDark.addEventListener('change', applyTheme);
+</script>
+
+<header class="masthead">
+  <a class="brand" href="{{ site.Home.RelPermalink }}" target="_blank" rel="noopener" aria-label="{{ site.Title }} home">
+    <svg width="47" height="36" viewBox="0 0 48 36" aria-hidden="true">
+      <path d="M1 28v6 M6 19v15 M11 25v9 M16 8v26 M21 21v13 M26 0v34 M31 14v20 M36 26v8 M41 18v16 M46 29v5" stroke="currentColor" stroke-width="2.5"/>
+    </svg>
+    <span>O. Bifarin</span>
+  </a>
+  {{ if not site.Params.disableThemeToggle }}
+  <button type="button" id="theme-toggle" aria-label="Toggle dark mode" accesskey="t">
+    {{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}
+  </button>
+  {{ end }}
+  <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="navigation" aria-expanded="false">
+    {{ partial "icon.html" "menu" }}{{ partial "icon.html" "close" }}
+  </button>
+  <nav id="navigation" aria-label="Main">
+    {{ range site.Menus.main }}
+      {{ $external := (urls.Parse .URL).IsAbs }}
+      <a href="{{ .URL }}" target="_blank" rel="noopener" {{ if eq .URL $.RelPermalink }}aria-current="page"{{ end }}>
+        {{- .Name }}{{ if $external }}{{ partial "icon.html" "out" }}{{ end -}}
+      </a>
+    {{ end }}
+    {{ partial "contact.html" . }}
+  </nav>
+</header>
+
+<script>
+  const themeButton = document.getElementById('theme-toggle');
+  themeButton?.addEventListener('click', () => {
+    preference = document.body.classList.contains('dark') ? 'light' : 'dark';
+    applyTheme();
+    try { localStorage.setItem('pref-theme', preference); } catch {}
+  });
+
+  const menuButton = document.querySelector('.menu-toggle');
+  function setMenu(open) {
+    menuButton.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('menu-open', open);
+  }
+  menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.body.classList.contains('menu-open')) {
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+  window.matchMedia('(max-width: 740px)').addEventListener('change', () => setMenu(false));
+  window.addEventListener('pageshow', () => setMenu(false));
+  document.body.classList.add('has-js');
+</script>

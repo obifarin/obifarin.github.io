@@ -1,0 +1,37 @@
+{{ define "main" }}
+<section class="profile-intro">
+  <h1>Olatomiwa <em>Bifarin</em></h1>
+  <img class="portrait" src="{{ "images/profile.jpg" | relURL }}" alt="Olatomiwa Bifarin" width="284" height="338">
+  <p class="role">{{ .Params.role | markdownify }}</p>
+  <div class="bio">{{ .Content }}</div>
+  {{ partial "contact.html" . }}
+</section>
+
+{{ with site.GetPage "/news" }}
+<section class="highlights">
+  <div class="section-title">
+    <h2>Recent news</h2>
+    <a class="action" href="{{ .RelPermalink }}" target="_blank" rel="noopener" aria-label="All news">
+      <span class="wide">All news</span><span class="compact">View all</span>{{ partial "icon.html" "right" }}
+    </a>
+  </div>
+  {{ range first 8 .Params.updates }}
+    {{ partial "update.html" (dict "item" . "preview" true) }}
+  {{ end }}
+</section>
+{{ end }}
+
+{{ with site.GetPage "/publications" }}
+<section class="highlights">
+  <div class="section-title">
+    <h2><span class="wide">Selected publications</span><span class="compact">Publications</span></h2>
+    <a class="action" href="{{ .RelPermalink }}" target="_blank" rel="noopener" aria-label="All publications">
+      <span class="wide">All publications</span><span class="compact">View all</span>{{ partial "icon.html" "right" }}
+    </a>
+  </div>
+  {{ range first 3 .Params.papers }}
+    {{ partial "citation.html" (dict "paper" . "preview" true) }}
+  {{ end }}
+</section>
+{{ end }}
+{{ end }}

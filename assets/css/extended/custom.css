@@ -1,879 +1,365 @@
-/* Self-hosted ET-Book (Tufte CSS) — the serif used by amyx.lu */
 @font-face {
-    font-family: 'et-book';
-    src: url('/fonts/et-book-roman-line-figures.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
+    font-family: Newsreader;
+    src: url("/fonts/newsreader-latin-standard-normal.woff2") format("woff2");
+    font-weight: 200 800;
     font-display: swap;
 }
-
 @font-face {
-    font-family: 'et-book';
-    src: url('/fonts/et-book-bold-line-figures.woff') format('woff');
-    font-weight: bold;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'et-book';
-    src: url('/fonts/et-book-display-italic-old-style-figures.woff') format('woff');
-    font-weight: normal;
+    font-family: Newsreader;
+    src: url("/fonts/newsreader-latin-standard-italic.woff2") format("woff2");
+    font-weight: 200 800;
     font-style: italic;
     font-display: swap;
 }
+@font-face {
+    font-family: Figtree;
+    src: url("/fonts/figtree-latin-wght-normal.woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+}
 
-/* Override the default theme variables */
 :root {
-    --font-family: 'et-book', Newsreader, Palatino, 'Book Antiqua', Georgia, serif;
-    --font-mono: ui-monospace, 'SF Mono', 'Menlo', 'Monaco', 'Ubuntu Mono', monospace;
+    --main-width: 960px;
+    --gap: clamp(22px, 5vw, 48px);
+    --header-height: 96px;
+    --footer-height: 93px;
+    --serif: Newsreader, Georgia, serif;
+    --theme: #fafaf6;
+    --primary: #19241f;
+    --content: #39463f;
+    --secondary: #5e6b63;
+    --border: #d6dcd4;
+    --accent: #116348;
 }
-
-/* Light mode colors (default and when not dark) */
-:root,
-body:not(.dark) {
-    --bg: #faf9f6 !important;
-    --theme: #faf9f6 !important;
-    --entry: #faf9f6 !important;
-    --primary: #333 !important;
-    --secondary: #666 !important;
-    --tertiary: #f0f0f0 !important;
-}
-
-/* Dark mode colors (when body has dark class) */
 body.dark {
-    --bg: #1a1a1a !important;
-    --theme: #1a1a1a !important;
-    --entry: #1a1a1a !important;
-    --primary: #ffffff !important;
-    --secondary: #cccccc !important;
-    --tertiary: #2a2a2a !important;
+    color-scheme: dark;
+    --theme: #17211d;
+    --primary: #f4f6ef;
+    --content: #dbe2dc;
+    --secondary: #b5c1b9;
+    --border: #3b4a43;
+    --accent: #98d6b4;
 }
-
-/* Force background color on all pages */
-body,
-html,
-.main,
-.page,
-.post,
-.list,
-.single,
-#main {
-    background-color: var(--bg) !important;
-    font-family: var(--font-family) !important;
+@media (prefers-color-scheme: dark) {
+    body:not(.has-js) { --accent: #98d6b4; }
 }
-
-/* Apply FigTree to all text elements across all pages */
-body,
-html,
-h1, h2, h3, h4, h5, h6,
-p, span, div, a,
-.post-title,
-.post-content,
-.post-meta,
-.nav,
-.footer,
-.home-info .title,
-.home-info .content,
-.page-header,
-.page-title,
-.breadcrumbs,
-.entry-header,
-.entry-content,
-.entry-footer,
-.post-single,
-.post-header,
-.post-footer,
-.list-item,
-.archive-posts,
-.archive-year,
-.archive-month,
-.terms,
-.term,
-.pagination,
-.paginav,
-button,
-input,
-textarea,
-select {
-    font-family: var(--font-family) !important;
-}
-
-/* Ensure code blocks maintain their monospace font */
-code,
-pre,
-.hljs {
-    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace !important;
-}
-
-/* Improve font rendering */
-body {
+body, body.list {
+    background: var(--theme);
+    font: 400 18px/1.45 Figtree, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
 }
-
-/* Enhance readability with better line heights for FigTree */
-body {
-    line-height: 1.6;
-}
-
-h1, h2, h3, h4, h5, h6 {
-    line-height: 1.3;
-}
-
-/* Profile picture and bio layout styles */
-.profile-container {
-    display: flex;
-    gap: 30px;
-    align-items: flex-start;
-    margin-bottom: 30px;
-    flex-wrap: wrap;
-}
-
-.profile-text {
-    flex: 1;
-    min-width: 300px;
-}
-
-.profile-image {
-    flex-shrink: 0;
-}
-
-.profile-image img {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.profile-image img:hover {
-    transform: scale(1.02);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-}
-
-/* Mobile-first responsive design */
-@media (max-width: 768px) {
-    /* Header alignment fix for mobile */
-    .header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 10px 15px;
-    }
-    
-    .header .logo {
-        flex: 1;
-        text-align: left;
-    }
-    
-    .header .nav {
-        flex: 1;
-        text-align: right;
-    }
-    
-    /* Theme toggle alignment */
-    .theme-toggle {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-    }
-    /* Profile section mobile optimization */
-    .profile-container {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 25px;
-        padding: 20px 15px;
-        background-color: var(--entry);
-        border-radius: 12px;
-        margin: 20px 0;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-    
-    .profile-image {
-        order: 1;
-    }
-    
-    .profile-image img {
-        width: 180px;
-        height: 180px;
-        border: 3px solid var(--primary);
-    }
-    
-    .profile-text {
-        order: 2;
-        min-width: auto;
-        text-align: center;
-        max-width: 100%;
-    }
-    
-    .profile-text p {
-        margin-bottom: 15px;
-        line-height: 1.6;
-        font-size: 16px;
-    }
-    
-    .profile-text code {
-        background-color: var(--tertiary);
-        padding: 4px 8px;
-        border-radius: 4px;
-        font-size: 14px;
-    }
-    
-    /* Social icons mobile optimization */
-    .social-icons-container {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin: 15px 0;
-    }
-    
-    .social-icon-link {
-        padding: 6px;
-    }
-    
-    .social-icon-link svg {
-        width: 24px;
-        height: 24px;
-    }
-    
-    /* Typography mobile optimization */
-    body {
-        font-size: 16px;
-        line-height: 1.6;
-    }
-    
-    h1 {
-        font-size: 1.8rem;
-        line-height: 1.2;
-        margin-bottom: 1rem;
-    }
-    
-    h2 {
-        font-size: 1.5rem;
-        line-height: 1.3;
-        margin-bottom: 0.8rem;
-    }
-    
-    h3 {
-        font-size: 1.3rem;
-        line-height: 1.3;
-        margin-bottom: 0.6rem;
-    }
-    
-    p {
-        margin-bottom: 1rem;
-        line-height: 1.6;
-    }
-    
-    /* Container and layout mobile optimization */
-    .container,
-    .main,
-    .content {
-        padding: 0 15px;
-        max-width: 100%;
-    }
-    
-    /* Navigation mobile optimization 8, 10 */
-    .nav {
-        padding: 4px 6px;
-    }
-    
-    .nav ul {
-        flex-direction: row;
-        flex-wrap: nowrap;
-        gap: 1px;
-        justify-content: center;
-        align-items: center;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-    
-    .nav li {
-        text-align: center;
-        flex-shrink: 0;
-    }
-    
-    .nav a {
-        display: block;
-        padding: 2px 3px;
-        font-size: 10px;
-        white-space: nowrap;
-        min-width: fit-content;
-        line-height: 1.2;
-    }
-    
-    /* Extra compact for iPhone screens */
-    @media (max-width: 414px) {
-        .nav a {
-            padding: 1px 2px;
-            font-size: 9px;
-        }
-        
-        .nav ul {
-            gap: 0px;
-        }
-        
-        .nav {
-            padding: 2px 4px;
-        }
-    }
-    
-    /* Publication cards mobile optimization */
-    .publication-card {
-        flex-direction: column;
-        gap: 20px;
-        padding: 20px;
-        margin: 25px 0;
-        background-color: var(--entry);
-        border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-    
-    .publication-image {
-        width: 100%;
-        max-width: 100%;
-        margin: 0 auto;
-        order: 1;
-    }
-
-    .publication-content {
-        text-align: left;
-        order: 2;
-    }
-    
-    .publication-content h3 {
-        font-size: 1.3rem;
-        margin-bottom: 12px;
-        line-height: 1.3;
-        color: var(--primary);
-    }
-    
-    .authors {
-        font-size: 0.95em;
-        margin-bottom: 8px;
-    }
-    
-    .journal {
-        font-size: 0.95em;
-        margin-bottom: 15px;
-    }
-    
-    .publication-links {
-        margin: 15px 0;
-    }
-
-    .publication-links a {
-        font-size: 15px;
-        padding: 0;
-        background-color: transparent;
-        border-radius: 0;
-        transition: color 0.3s ease;
-    }
-
-    .publication-links a:hover {
-        background-color: transparent;
-        text-decoration: underline;
-        transform: none;
-    }
-
-    .publication-content h3 {
-        text-align: left;
-    }
-    
-    .abstract {
-        font-size: 0.95em;
-        line-height: 1.6;
-        margin-top: 15px;
-        text-align: left;
-    }
-    
-    /* News section mobile optimization */
-    .news-item {
-        padding: 15px;
-        margin: 15px 0;
-    }
-    
-    .news-item h3 {
-        font-size: 1.1rem;
-        margin-bottom: 8px;
-    }
-    
-    /* Footer mobile optimization */
-    .footer {
-        padding: 20px 15px;
-        text-align: center;
-    }
-    
-    /* Button and link mobile optimization */
-    button,
-    .btn,
-    a[role="button"] {
-        min-height: 44px;
-        min-width: 44px;
-        padding: 12px 16px;
-        font-size: 16px;
-    }
-    
-    /* Form elements mobile optimization */
-    input,
-    textarea,
-    select {
-        font-size: 16px;
-        padding: 12px;
-        min-height: 44px;
-    }
-    
-    /* Code blocks mobile optimization */
-    pre,
-    code {
-        font-size: 14px;
-        overflow-x: auto;
-        word-wrap: break-word;
-    }
-    
-    /* Table mobile optimization */
-    table {
-        font-size: 14px;
-        overflow-x: auto;
-        display: block;
-        white-space: nowrap;
-    }
-    
-    /* Image mobile optimization */
-    img {
-        max-width: 100%;
-        height: auto;
-    }
-    
-    /* Spacing adjustments for mobile */
-    .section {
-        margin: 30px 0;
-        padding: 0 15px;
-    }
-    
-    .content-wrapper {
-        padding: 0 15px;
-    }
-}
-
-/* Tablet optimization */
-@media (min-width: 769px) and (max-width: 1024px) {
-    .profile-container {
-        gap: 25px;
-    }
-    
-    .profile-image img {
-        width: 180px;
-        height: 180px;
-    }
-    
-    .social-icons-container {
-        gap: 18px;
-    }
-    
-    .social-icon-link svg {
-        width: 28px;
-        height: 28px;
-    }
-    
-    .container,
-    .main,
-    .content {
-        padding: 0 30px;
-    }
-}
-
-/* Medium mobile devices  5, 7*/
-@media (max-width: 600px) and (min-width: 481px) {
-    .nav a {
-        padding: 3px 5px;
-        font-size: 12px;
-    }
-    
-    .nav ul {
-        gap: 3px;
-    }
-}
-
-/* Large mobile devices (landscape phones) */
-@media (max-width: 480px) {
-    .profile-image img {
-        width: 120px;
-        height: 120px;
-    }
-    
-    .social-icon-link svg {
-        width: 22px;
-        height: 22px;
-    }
-    
-    h1 {
-        font-size: 1.6rem;
-    }
-    
-    h2 {
-        font-size: 1.4rem;
-    }
-    
-    h3 {
-        font-size: 1.2rem;
-    }
-    
-    .container,
-    .main,
-    .content {
-        padding: 0 10px;
-    }
-    
-    /* Navigation for very small screens */
-    .nav a {
-        padding: 3px 4px;
-        font-size: 11px;
-    }
-    
-    .nav ul {
-        gap: 1px;
-    }
-    
-    .nav {
-        padding: 6px 8px;
-    }
-}
-
-/* Additional background color enforcement for all page types */
-.container,
-.content,
-.wrapper,
-article,
-section,
-.entry,
-.single-content,
-.list-content,
-.archive-content,
-.terms-content,
-.search-content,
-.page-content {
-    background-color: var(--bg) !important;
-}
-
-/* Navigation and header styling with background */
-.top-link,
-.nav,
-.header,
-.menu,
-.breadcrumbs,
-.logo {
-    background-color: var(--bg) !important;
-    font-family: var(--font-family) !important;
-}
-
-/* Ensure navigation is horizontal by default */
-.nav ul {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-    justify-content: center;
-    list-style: none;
-    margin: 0;
+.masthead, .main, .colophon {
+    width: calc(100% - 2 * var(--gap));
+    max-width: var(--main-width);
+    margin-inline: auto;
     padding: 0;
 }
-
-.nav li {
-    margin: 0;
+.main { margin-block: 0; }
+h1, h2, h3, .year {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -.035em;
 }
-
-.nav a {
-    text-decoration: none;
-    color: var(--primary);
-    transition: color 0.3s ease;
-    font-family: var(--font-mono) !important;
-    font-size: 0.95rem;
-}
-
-/* Monospace logo, matching amyx.lu header */
-.logo a,
-.logo a span,
-#site-logo {
-    font-family: var(--font-mono) !important;
-    font-weight: 700;
-}
-
-.nav a:hover {
-    color: var(--secondary);
-}
-
-/* Header layout fixes */
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-}
-
-.header .logo {
-    flex-shrink: 0;
-}
-
-.header .nav {
-    flex-shrink: 0;
-}
-
-/* Theme toggle positioning */
-.theme-toggle {
-    display: flex;
-    align-items: center;
-    margin-left: 10px;
-}
-
-/* Footer styling */
-.footer {
-    background-color: var(--bg) !important;
-    font-family: var(--font-family) !important;
-}
-
-/* Remove the old dark mode overrides - now handled above */
-
-/* Ensure all content containers use the background */
-* {
-    box-sizing: border-box;
-}
-
-body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: var(--bg);
-    z-index: -999;
-}
-
-/* Publication card styling — image-on-top layout, matching amyx.lu */
-.publication-card {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin: 30px 0;
-    align-items: stretch;
-    padding: 24px;
-    background-color: var(--entry);
-    border: 1px solid var(--border, #e1e1e1);
-    border-radius: 12px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-    transition: box-shadow 0.3s ease;
-}
-
-.publication-card:hover {
-    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-}
-
-.publication-image {
-    flex-shrink: 0;
-    width: 100%;
-}
-
-.publication-image img {
-    width: 100%;
-    border-radius: 8px;
-    box-shadow: none;
-}
-
-.publication-content {
-    flex: 1;
-}
-
-.publication-content h3 {
-    margin-top: 0;
-    color: var(--primary);
-    font-size: 1.2em;
-    line-height: 1.3;
-    margin-bottom: 8px;
-}
-
-.authors {
-    color: var(--secondary);
-    margin: 6px 0;
-    font-style: italic;
-    font-size: 0.95em;
-}
-
-.journal {
-    color: var(--secondary);
-    margin: 6px 0;
-    font-style: italic;
-    font-size: 0.95em;
-}
-
-.publication-links {
-    margin: 10px 0;
-}
-
-.publication-links a {
-    color: #0066cc;
-    text-decoration: none;
-    font-size: 0.95em;
-    transition: color 0.3s ease;
-}
-
-.publication-links a:hover {
-    text-decoration: underline;
-}
-
-/* Slash separators between links, matching amyx.lu "Paper / Code / Server" */
-.publication-links a:not(:last-child)::after {
-    content: " / ";
-    color: var(--secondary);
-    text-decoration: none;
-}
-
-body.dark .publication-links a {
-    color: #66b3ff;
-}
-
-.abstract {
-    color: var(--primary);
-    line-height: 1.5;
-    margin-top: 12px;
-    font-size: 0.95em;
-}
-
-/* Social icons styling for homepage */
-.social-icons-container {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-    justify-content: flex-start;
-}
-
-.social-icon-link {
+h1 { font-size: 64px; line-height: 1.1; letter-spacing: -.04em; }
+h2, .year { font-size: 38px; line-height: 1.2; }
+.icon { width: 1.05em; height: 1.05em; flex: none; }
+.action, .contacts a, #navigation > a {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    padding: 8px;
-    border-radius: 50%;
-    transition: all 0.3s ease;
-    position: relative;
+    gap: 4px;
+    white-space: nowrap;
+    color: var(--accent);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+}
+a, summary { text-underline-offset: .16em; }
+.bio a, .role a, .update a, a:hover, .action:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+.bio a:hover, .role a:hover, .update a:hover { text-decoration-thickness: 2px; }
+:focus-visible, button#theme-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.compact, .menu-toggle, #navigation .contacts, .dark .icon-moon, body:not(.dark) .icon-sun {
+    display: none;
 }
 
-.social-icon-link:hover {
-    transform: scale(1.1);
-    color: var(--primary) !important;
-}
-
-.social-icon-link svg {
-    width: 26px;
-    height: 26px;
-    stroke-width: 1.5;
-}
-
-/* Light mode social icons */
-body:not(.dark) .social-icon-link {
-    color: #666 !important;
-}
-
-body:not(.dark) .social-icon-link:hover {
-    color: #333 !important;
-    background-color: rgba(0, 0, 0, 0.05);
-}
-
-/* Dark mode social icons with white outline */
-body.dark .social-icon-link {
-    color: #cccccc !important;
-}
-
-body.dark .social-icon-link svg {
-    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.6));
-}
-
-body.dark .social-icon-link:hover {
-    color: #ffffff !important;
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-body.dark .social-icon-link:hover svg {
-    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
-}
-
-/* Legacy social icons styling to match PaperMod theme */
-.social-icons {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    justify-content: flex-start;
-}
-
-.social-icons a {
-    color: var(--secondary);
-    text-decoration: none;
-    border: none;
+/* Masthead */
+.masthead, .brand, #navigation, .contacts, .colophon, .colophon > div {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    transition: all 0.3s ease;
 }
-
-.social-icons a:hover {
+.masthead {
+    min-height: var(--header-height);
+    border-bottom: 1px solid var(--border);
+    gap: 20px;
+}
+.brand {
+    gap: 13px;
+    margin-right: auto;
+    font: 500 25px/30px var(--serif);
+    letter-spacing: -.02em;
+}
+.brand span { padding-top: 5px; }
+.brand svg { color: var(--accent); }
+.brand:hover, #navigation > a:hover { text-decoration: none; }
+#navigation { gap: 32px; }
+#navigation > a {
+    min-height: 36px;
     color: var(--primary);
-    background-color: var(--tertiary);
-    transform: scale(1.1);
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
 }
+#navigation > a .icon { width: 15px; color: var(--secondary); }
+#navigation > a:hover, #navigation > a[aria-current] {
+    color: var(--accent);
+    border-color: currentColor;
+}
+#navigation > a[aria-current] { font-weight: 650; }
+.masthead button {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+    line-height: 0;
+}
+.masthead button:hover { color: var(--accent); }
+button#theme-toggle { font-size: 20px; order: 1; margin: 0 -11px 0 0; }
+.contacts { gap: 24px; flex-wrap: wrap; }
+.contacts a:first-child { gap: 7px; }
 
-.social-icons svg {
-    width: 20px;
-    height: 20px;
-    stroke-width: 1.5;
+/* Profile and homepage */
+.profile-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 608px) minmax(220px, 29.6%);
+    column-gap: 5%;
+    justify-content: space-between;
+    padding: 72px 0 76px;
+    color: var(--content);
 }
-/* ============================================================
-   News / Talks two-column rows (matching amyx.lu)
-   Date-led paragraphs like `**2025-07-31** text` get a
-   monospace date column with a hanging indent so wrapped
-   lines and inline links stay aligned. Auto-scopes via :has().
-   ============================================================ */
-.post-content p:has(> strong:first-child),
-.post-single .post-content p:has(> strong:first-child),
-.entry-content p:has(> strong:first-child) {
-    padding-left: 130px;
-    text-indent: -130px;
-    margin: 0.55rem 0;
-    line-height: 1.55;
+.profile-intro h1 {
+    font-size: clamp(48px, 6.45vw, 68px);
+    letter-spacing: -.044em;
+    line-height: 1.09;
 }
-
-.post-content p:has(> strong:first-child) > strong:first-child,
-.post-single .post-content p:has(> strong:first-child) > strong:first-child,
-.entry-content p:has(> strong:first-child) > strong:first-child {
-    display: inline-block;
-    width: 130px;
-    text-indent: 0;
-    font-family: var(--font-mono) !important;
-    font-weight: 400;
-    font-size: 0.85em;
+.portrait {
+    grid-area: 1 / 2 / 5 / 3;
+    align-self: center;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 284 / 338;
+    object-fit: cover;
+    border-radius: 6px;
+}
+.role { margin-top: 2px; font-weight: 500; }
+.bio, .update p, .abstract p {
+    font: 400 21px/30px var(--serif);
+    letter-spacing: -.005em;
+}
+.bio { margin-top: 22px; }
+.bio p + p { margin-top: 14px; }
+.profile-intro .contacts { margin-top: 28px; }
+.highlights { border-top: 1px solid var(--primary); padding-bottom: 42px; }
+.highlights:last-child { padding-bottom: 52px; }
+.section-title, .archive-heading > div, .year-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+.section-title { padding: 32px 0 10px; }
+.update, .citation {
+    display: grid;
+    grid-template-columns: 176px 1fr;
+    padding: 20px 0;
+}
+.update + .update, .citation + .citation { border-top: 1px solid var(--border); }
+.stamp, .journal, .year-title {
     color: var(--secondary);
-    vertical-align: top;
+    font-weight: 550;
+    font-size: 16px;
 }
+.stamp { line-height: 26px; }
+.update p { line-height: 29px; letter-spacing: -.008em; }
 
-/* Don't apply the date-column treatment to "View all …" links,
-   which sit inside their own wrapper div, not a bare paragraph. */
+/* Archives */
+.archive-heading { padding: 64px 0 52px; }
+.archive-heading > :last-child { margin-top: 16px; color: var(--secondary); line-height: 24px; }
+.archive-heading > div, .archive-heading .action { font-size: 17px; }
+.paper-year, .news-year[open] { border-top: 1px solid var(--primary); }
+.news-year { border-top: 1px solid var(--border); }
+.year-title { padding-top: 24px; font-weight: 500; }
+.year { margin-right: auto; color: var(--accent); line-height: 42px; }
+.year-title .icon { color: var(--accent); width: 20px; height: 20px; }
+.news-year:not([open]) .year-title { padding-bottom: 24px; }
+.news-year:not([open]) .year { color: var(--primary); }
+.news-year[open] .icon-plus, .news-year:not([open]) .icon-minus { display: none; }
+.year-title:hover .year { color: var(--accent); }
 
-@media (max-width: 768px) {
-    .post-content p:has(> strong:first-child),
-    .post-single .post-content p:has(> strong:first-child),
-    .entry-content p:has(> strong:first-child) {
-        padding-left: 92px;
-        text-indent: -92px;
+/* Citations */
+.citation { padding: 28px 0; gap: 32px; }
+.highlights .citation { align-items: center; }
+.figure {
+    display: grid;
+    place-items: center;
+    height: 120px;
+    padding: 7px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+.figure:hover { border-color: var(--accent); }
+.figure img { width: 100%; height: 104px; object-fit: contain; }
+.reference { min-width: 0; }
+.journal { font-size: 15px; line-height: 22px; }
+.reference h3 {
+    margin-top: 8px;
+    font-size: 28px;
+    font-weight: 450;
+    line-height: 33px;
+    letter-spacing: -.022em;
+}
+.authors {
+    margin-top: 8px;
+    color: var(--content);
+    font-size: 16px;
+    line-height: 24px;
+}
+.authors strong { color: var(--primary); font-weight: 650; }
+.resources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 12px;
+}
+.resources .action { font-size: 15px; }
+.abstract { display: contents; }
+.abstract summary { color: var(--content); }
+.abstract[open] .icon { transform: rotate(180deg); }
+.abstract p { flex-basis: 100%; color: var(--content); font-size: 19px; line-height: 27px; }
+
+.colophon {
+    border-top: 1px solid var(--border);
+    padding: 28px 0 42px;
+    justify-content: space-between;
+    color: var(--secondary);
+    font-size: 14px;
+    line-height: 20px;
+}
+.colophon > div { gap: 24px; }
+.colophon span a { color: inherit; }
+.colophon .action { font-size: 14px; }
+
+@media (max-width: 900px) {
+    #navigation { gap: 22px; }
+    .profile-intro .contacts { gap: 16px; }
+    .profile-intro .icon-out { display: none; }
+    .update { grid-template-columns: 140px 1fr; }
+    .citation { gap: 24px; }
+}
+@media (max-width: 740px) {
+    :root { --header-height: 68px; --footer-height: 100px; }
+    .wide { display: none; }
+    .compact { display: inline; }
+    .action { font-size: 15px; min-height: 32px; }
+    .masthead { flex-wrap: wrap; gap: 0; }
+    button#theme-toggle { order: 0; margin: 0 2px 0 0; }
+    .has-js .menu-toggle { display: block; margin-right: -11px; }
+    .menu-open .icon-menu, body:not(.menu-open) .icon-close,
+    .has-js:not(.menu-open) #navigation, .menu-open .main, .menu-open .colophon { display: none; }
+    #navigation {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        padding: 10px 0;
     }
-    .post-content p:has(> strong:first-child) > strong:first-child,
-    .post-single .post-content p:has(> strong:first-child) > strong:first-child,
-    .entry-content p:has(> strong:first-child) > strong:first-child {
-        width: 92px;
+    .menu-open .masthead { padding-top: 12px; border-bottom: 0; }
+    .menu-open #navigation {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 12px;
+        padding: 40px 0 0;
+        min-height: calc(100svh - 68px);
+        border-top: 1px solid var(--border);
+        gap: 0;
     }
+    #navigation > a {
+        justify-content: space-between;
+        border-bottom: none;
+    }
+    .menu-open #navigation > a {
+        font: 400 39px/48px var(--serif);
+        letter-spacing: -.035em;
+        height: clamp(64px, 11vh, 86px);
+    }
+    .menu-open #navigation > a + a { border-top: 1px solid var(--border); }
+    .menu-open #navigation > a[aria-current] { font-style: italic; }
+    .menu-open #navigation > a[aria-current]::after {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+    .menu-open #navigation > a .icon { width: 25px; color: var(--accent); }
+    #navigation .contacts {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px 8px;
+        margin-top: auto;
+        border-top: 1px solid var(--border);
+        padding: 24px 0 40px;
+    }
+    #navigation .contacts a:first-child { flex-basis: 100%; }
+    .profile-intro {
+        grid-template-columns: 1fr min(30%, 132px);
+        align-items: center;
+        padding: 36px 0 42px;
+        row-gap: 22px;
+    }
+    .profile-intro h1 { font-size: clamp(34px, 11.55vw, 56px); line-height: 1; }
+    .profile-intro h1 em { display: block; }
+    .portrait { grid-area: 1 / 2; aspect-ratio: 104 / 112; }
+    .profile-intro > :not(h1, img) { grid-column: 1 / -1; margin: 0; }
+    .role { font-size: 17px; line-height: 24px; }
+    .bio, .update p, .abstract p { font-size: 19px; line-height: 28px; }
+    .profile-intro .contacts { justify-content: space-between; gap: 8px; margin-top: 0; }
+    .contacts a { font-size: 15px; min-height: 30px; }
+    .highlights, .highlights:last-child { padding-bottom: 28px; }
+    .section-title { padding: 24px 0 6px; }
+    h2 { font-size: 30px; }
+    .update, .citation { grid-template-columns: minmax(0, 1fr); }
+    .update { gap: 6px; padding: 16px 0; }
+    .update p { line-height: 26px; }
+    .stamp, .journal, .year-title { font-size: 14px; line-height: 20px; }
+    .archive-heading { padding: 36px 0 32px; }
+    h1 { font-size: 46px; }
+    .archive-heading > :last-child { margin-top: 10px; }
+    .archive-heading p { font-size: 16px; }
+    .archive-heading > div, .archive-heading .action { font-size: 15px; }
+    .year-title { padding-top: 20px; }
+    .news-year:not([open]) .year-title { padding-bottom: 20px; }
+    .year { font-size: 32px; line-height: 36px; }
+    .citation { padding: 22px 0; }
+    .figure { display: none; }
+    .reference h3 { font-size: 23px; line-height: 28px; }
+    .authors { font-size: 15px; line-height: 22px; }
+    .resources { gap: 8px 15px; margin-top: 8px; }
+    .resources .action { font-size: 14px; }
+    .colophon { padding: 22px 0 34px; flex-wrap: wrap; gap: 12px; }
+    .colophon > div { flex-direction: column; gap: 3px; align-items: flex-start; }
+}
+@media (max-width: 370px) {
+    .profile-intro .contacts { display: grid; grid-template-columns: 1fr 1fr; }
+    .archive-heading > div { flex-wrap: wrap; gap: 4px; }
+    .section-title { gap: 6px; }
+    .section-title h2 { font-size: 27px; }
+    .menu-open .contacts a { font-size: 14px; }
 }

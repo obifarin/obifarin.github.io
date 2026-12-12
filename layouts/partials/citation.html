@@ -1,0 +1,26 @@
+{{ $preview := .preview }}
+{{ with .paper }}
+<article class="citation">
+  {{ $image := resources.Get (printf "figures/%s" .image) }}
+  {{ $thumb := $image.Fit "480x312 webp q85" }}
+  <a class="figure" href="{{ printf "images/%s" .image | relURL }}" target="_blank" rel="noopener" aria-label="View figure for {{ .title }}">
+    <img src="{{ $thumb.RelPermalink }}" alt="" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy">
+  </a>
+  <div class="reference">
+    <p class="journal">{{ if $preview }}{{ .year }} &nbsp; / &nbsp; {{ end }}{{ .journal }}</p>
+    <h3>{{ .title }}</h3>
+    {{ if not $preview }}<p class="authors">{{ .authors | markdownify }}</p>{{ end }}
+    <div class="resources">
+      {{ range .links }}
+        <a class="action" href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}{{ partial "icon.html" "out" }}</a>
+      {{ end }}
+      {{ if not $preview }}
+        <details class="abstract">
+          <summary class="action">Abstract{{ partial "icon.html" "down" }}</summary>
+          <p>{{ .abstract }}</p>
+        </details>
+      {{ end }}
+    </div>
+  </div>
+</article>
+{{ end }}
