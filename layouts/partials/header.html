@@ -15,7 +15,7 @@
 </script>
 
 <header class="masthead">
-  <a class="brand" href="{{ site.Home.RelPermalink }}" target="_blank" rel="noopener" aria-label="{{ site.Title }} home">
+  <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} home">
     <svg width="47" height="36" viewBox="0 0 48 36" aria-hidden="true">
       <path d="M1 28v6 M6 19v15 M11 25v9 M16 8v26 M21 21v13 M26 0v34 M31 14v20 M36 26v8 M41 18v16 M46 29v5" stroke="currentColor" stroke-width="2.5"/>
     </svg>
@@ -32,7 +32,7 @@
   <nav id="navigation" aria-label="Main">
     {{ range site.Menus.main }}
       {{ $external := (urls.Parse .URL).IsAbs }}
-      <a href="{{ .URL }}" target="_blank" rel="noopener" {{ if eq .URL $.RelPermalink }}aria-current="page"{{ end }}>
+      <a href="{{ .URL }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}{{ if eq .URL $.RelPermalink }} aria-current="page"{{ end }}>
         {{- .Name }}{{ if $external }}{{ partial "icon.html" "out" }}{{ end -}}
       </a>
     {{ end }}
